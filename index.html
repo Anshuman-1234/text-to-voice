@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text to Voice Converter</title>
+  <style>
+    body {
+      background-image: url('dp.jpg');
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+    }
+    .container {
+      text-align: center;
+      margin-top: 50px;
+      padding: 20px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 50%;
+      margin: 50px auto;
+    }
+    #convert_voice {
+      width: 80%;
+      height: 100px;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #4CAF50;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #3e8e41;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideIn {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0); }
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.5); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" style="background-color: rgb(129, 129, 158);">
+    <h1 id="header" style="animation: fadeIn 2s;">Text to Voice Converter</h1>
+    <textarea id="convert_voice" placeholder="Write anything to convert text format to voice format" style="animation: slideIn 2s;"></textarea>
+    <button id="convert-btn" style="animation: bounceIn 2s;">Convert</button>
+  </div>
+  <script>
+    let speech = new SpeechSynthesisUtterance();
+    document.getElementById('convert-btn').addEventListener('click', () => {
+      document.getElementById('convert-btn').style.animation = 'spin 1s';
+      speech.text = document.getElementById('convert_voice').value;
+      window.speechSynthesis.speak(speech);
+      setTimeout(() => {
+        document.getElementById('convert-btn').style.animation = '';
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
+
+ 
